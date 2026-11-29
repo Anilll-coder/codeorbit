@@ -468,3 +468,8 @@ found; reported whatever it shows.
   resume on changed code. upgrade.py is not used by the hook or the harness;
   it was put back to its be68769 version for that one issue, the code hash
   matched the run's recorded one, and it was restored afterwards.
+- 2026-11-29, gpt-oss:20b deviation: the resume after the HTTP-500 stop did not
+  find the earlier runs (no `resuming` line in the log), so the session reran
+  the second test from the first issue, with the retry fix throughout. The
+  complete rerun is the one analysed. The earlier partial runs (78 pairs) are
+  kept as they are and compared with the rerun on the issues both have.
