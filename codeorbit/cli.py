@@ -1034,6 +1034,57 @@ def hook():
     hookmod.main()
 
 
+@app.command("install-hook", rich_help_panel="Connect an AI agent")
+def install_hook(
+    path: str = typer.Option(None, "--path", "-p", help=PATH_HELP),
+    use_global: bool = typer.Option(False, "--global", "-g",
+                                    help="Write ~/.claude/settings.json, for every project"),
+    shared: bool = typer.Option(False, "--shared",
+                                help="Write .claude/settings.json (committed) "
+                                     "instead of settings.local.json"),
+    remove_it: bool = typer.Option(False, "--remove",
+                                   help="Take the hook back out"),
+):
+    """Turn on the prompt hook for Claude Code: each request arrives with the code it is about.
+
+    Writes `codeorbit hook` as a UserPromptSubmit hook, merged into the
+    settings file - other settings and hooks are left as they were. On 30
+    held-out issues this cut Sonnet's input tokens 14% at the same accuracy.
+    """
+    from . import hook_config
+
+    root = Path(_resolve(path)).resolve()
+    if remove_it:
+        result, err = hook_config.remove(root, use_global, shared)
+        if err:
+            console.print(f"[red]{err}[/red]")
+            raise typer.Exit(1)
+        if result.action == "absent":
+            console.print(f"[yellow]The hook was not in[/yellow] {result.path}")
+            return
+        console.print(f"[green]Removed[/green] the hook from {result.path}")
+        if result.backup:
+            console.print(f"[dim]backup: {result.backup}[/dim]")
+        return
+
+    result, err = hook_config.install(root, use_global, shared)
+    if err:
+        console.print(f"[red]{err}[/red]")
+        raise typer.Exit(1)
+    verb = {"created": "Wrote", "updated": "Updated",
+            "unchanged": "Already configured in"}[result.action]
+    console.print(f"[green]{verb}[/green] {result.path}")
+    if result.backup:
+        console.print(f"[dim]backup: {result.backup}[/dim]")
+    if result.others:
+        console.print(f"[dim]other hooks left untouched: {', '.join(result.others)}[/dim]")
+    if not use_global and not db.db_path(root).exists():
+        console.print(f"[yellow]Note:[/yellow] {root} is not indexed yet; the hook "
+                      "stays silent until you run:")
+        print(f"  codeorbit index {root}")
+    console.print("[dim]Takes effect from the next Claude Code session.[/dim]")
+
+
 PROVIDER_HELP = (
     "ollama (default, fully local, no key) | openai (any OpenAI-compatible "
     "server: LM Studio, vLLM, llama.cpp, or the real OpenAI API) | anthropic "

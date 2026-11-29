@@ -124,6 +124,10 @@ EXAMPLES: dict[str, list[tuple[str, str]]] = {
         ("codeorbit hook", "Claude Code runs this on each prompt (a UserPromptSubmit "
          "hook) and adds the ranked code to it."),
     ],
+    "install-hook": [
+        ("codeorbit install-hook", "Turn the prompt hook on for this project."),
+        ("codeorbit install-hook --remove", "...and off again."),
+    ],
     "install-mcp": [
         ("codeorbit install-mcp", "Register with Claude Code."),
         ("codeorbit install-mcp -a cursor",

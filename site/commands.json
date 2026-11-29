@@ -588,6 +588,58 @@
       ]
     },
     {
+      "name": "install-hook",
+      "panel": "Connect an AI agent",
+      "summary": "Turn on the prompt hook for Claude Code: each request arrives with the code it is about.",
+      "description": "Writes `codeorbit hook` as a UserPromptSubmit hook, merged into the\nsettings file - other settings and hooks are left as they were. On 30\nheld-out issues this cut Sonnet's input tokens 14% at the same accuracy.",
+      "usage": "[OPTIONS]",
+      "arguments": [],
+      "options": [
+        {
+          "kind": "option",
+          "name": "--path, -p",
+          "help": "Project to work on (default: the current directory)",
+          "required": false,
+          "default": "",
+          "metavar": ""
+        },
+        {
+          "kind": "option",
+          "name": "--global, -g",
+          "help": "Write ~/.claude/settings.json, for every project",
+          "required": false,
+          "default": "",
+          "metavar": ""
+        },
+        {
+          "kind": "option",
+          "name": "--shared",
+          "help": "Write .claude/settings.json (committed) instead of settings.local.json",
+          "required": false,
+          "default": "",
+          "metavar": ""
+        },
+        {
+          "kind": "option",
+          "name": "--remove",
+          "help": "Take the hook back out",
+          "required": false,
+          "default": "",
+          "metavar": ""
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "codeorbit install-hook",
+          "note": "Turn the prompt hook on for this project."
+        },
+        {
+          "cmd": "codeorbit install-hook --remove",
+          "note": "...and off again."
+        }
+      ]
+    },
+    {
       "name": "install-mcp",
       "panel": "Connect an AI agent",
       "summary": "Register CodeOrbit with an AI agent by writing its MCP config.",

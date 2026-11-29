@@ -573,11 +573,18 @@ runs [Python](bench/agent_runs/20261128T144755Z-claude-sonnet-inject),
 - One model, 30 issues, localisation only (the agent names the code; it does
   not write the fix).
 
-To use it, index the project and add the hook to `.claude/settings.json`:
+To use it, index the project and turn the hook on:
 
-```json
-{"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "codeorbit hook"}]}]}}
+```bash
+codeorbit index .
+codeorbit install-hook          # merges into .claude/settings.local.json
+codeorbit install-hook --remove # takes it back out
 ```
+
+It writes `{"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command",
+"command": "<this install>/codeorbit hook"}]}]}}`, leaving other settings and
+hooks as they were. `--shared` writes `.claude/settings.json` instead, `--global`
+the user-wide one.
 
 ### Performance on constrained hardware
 
