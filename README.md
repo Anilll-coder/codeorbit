@@ -526,8 +526,58 @@ any agent ran
   about twice the input tokens per issue (it called `codeorbit_explore` about
   ten times per issue), but spends slightly fewer tokens per bug it finds - and
   on issues that name no code, about a third.
-- One small model, one run. Whether the gain holds for stronger models, which
-  use tools better, is not measured here.
+- One small model, one run. For a strong model, see the next section.
+
+### With a strong agent: Claude Code (Sonnet)
+
+A strong model already finds the code with grep, in about three turns, so
+there the question is tokens, not accuracy. Each issue was given to Claude Code
+twice, once as it ships and once with CodeOrbit, and the agent had to name the
+functions to change. Three ways of adding CodeOrbit were tried:
+
+| CodeOrbit given as | input tokens vs grep alone | verdict |
+|---|---|---|
+| the full MCP server (8 tools)* | **+9%** mean (Python), **+64%** mean (large repos) | costs more: tool definitions and extra turns |
+| a lean MCP server (2 tools, grep-sized answers) | −3% mean, 95% CI spans zero | no measurable saving |
+| **a prompt hook (`codeorbit hook`, no tools)** | **−14% mean**, 95% CI excludes zero | saves tokens |
+
+\* These runs used an older CodeOrbit build installed on PATH, not this
+repository's code ([note](bench/agent_runs/20261127T123322Z-claude-sonnet/NOTE.md)).
+Since then the harness runs the repository's own code and records its hash.
+
+The hook is the one that pays. It adds the ranked locations and the best
+match's relevant lines (about 500 tokens) to the request before the model's
+first turn, so there is nothing to call and no extra turn. It was run once on
+16 dev issues, then tested on 30 held-out issues no hook or lean run had touched,
+with the test written down beforehand ([pre-registration](bench/PREREGISTRATION.md);
+runs [Python](bench/agent_runs/20261128T144755Z-claude-sonnet-inject),
+[large repos](bench/agent_runs/20261128T150818Z-claude-sonnet-inject)):
+
+| 30 held-out issues | grep alone | with the hook |
+|---|---|---|
+| a changed function named | 25 / 28 | 26 / 28 (1 gained, 0 lost) |
+| the right file named | 30 / 30 | 30 / 30 |
+| input tokens per issue, mean | 37,988 | **32,812** (−5,176; 95% CI −10,587 to −971) |
+| input tokens per issue, median | 28,512 | 25,904 |
+| fewer tokens with the hook | | 18 of 30 issues |
+| turns, total | 135 | 120 |
+| cost, total | $1.83 | $1.79 |
+
+- **The saving comes from large repositories.** On the 10 issues from lucene,
+  terraform, prometheus, hugo, ruff and babel, mean input tokens fell 18%
+  (58,197 → 47,632; CI −24,130 to −1,293), 8 of 10 used fewer, and turns
+  dropped from 65 to 53. On the 20 Python issues the change is small and not
+  significant (−9% mean, CI −6,133 to +1,018).
+- **Accuracy is unchanged and cost is about the same (−2%).** Most of the
+  tokens saved are cached prompt tokens, which Claude Code bills cheaply.
+- One model, 30 issues, localisation only (the agent names the code; it does
+  not write the fix).
+
+To use it, index the project and add the hook to `.claude/settings.json`:
+
+```json
+{"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "codeorbit hook"}]}]}}
+```
 
 ### Performance on constrained hardware
 

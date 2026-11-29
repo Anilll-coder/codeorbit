@@ -448,3 +448,23 @@ found; reported whatever it shows.
   session ends as `server_error`, counted as unanswered, and the run goes on.
   The stopped runs are resumed in the same order with this change; nothing
   already recorded is rerun or dropped.
+
+### Outcomes (recorded after the runs)
+
+- Lean profile, 30 held-out issues (runs 20261128T133639Z, 20261128T135727Z):
+  function found 25 → 26 of 28; mean input tokens 43,076 → 41,947 (paired
+  difference −1,129, 95% bootstrap CI −9,290 to +4,852); median 29,111 →
+  29,550; cost $2.01 → $1.81. The claim is not supported: no measurable token
+  saving.
+- Prompt hook, the same 30 issues (runs 20261128T144755Z, 20261128T150818Z):
+  function found 25 → 26 of 28 (1 / 0); mean input tokens 37,988 → 32,812
+  (paired difference −5,176, 95% bootstrap CI −10,587 to −971; fewer on 18 of
+  30); median 28,512 → 25,904; turns 135 → 120; cost $1.83 → $1.79. The claim
+  is supported for tokens; accuracy is unchanged and cost about the same.
+  Python 20: −2,482 (CI −6,133 to +1,018). Large repos 10: −10,565 (CI −24,130
+  to −1,293).
+- Hook run, deviation: the last large-repo issue (prometheus-12874) was resumed
+  after `codeorbit/upgrade.py` changed (6799b49), and the harness refuses to
+  resume on changed code. upgrade.py is not used by the hook or the harness;
+  it was put back to its be68769 version for that one issue, the code hash
+  matched the run's recorded one, and it was restored afterwards.
