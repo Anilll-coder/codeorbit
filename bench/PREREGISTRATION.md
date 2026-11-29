@@ -515,3 +515,15 @@ scratchpad pick, random.Random(71)):
   to the mean, so this is a hypothesis, not a finding. These replication issues
   were cheaper for grep alone than the first test's (mean 29k vs 38k; large
   repos 34k vs 58k).
+- gpt-oss:20b second-test outcome (runs 20261129T043648Z, 20261129T072632Z,
+  20261129T092630Z; 199 pairs, 195 with a function target): function found
+  26% → 35% (29 gained / 12 lost, exact McNemar p = 0.012; 95% CI of the
+  difference +3% to +15%); first answer 26% → 33% (p = 0.038); file found
+  69% → 72% (p = 0.30). By part: Multilingual 20% → 31% (p = 0.041), Python
+  39% → 48% (p = 0.21), JS/TS 12% → 15% (p = 1.0). Issues that name code
+  35% → 51% (p = 0.008); issues that do not 21% → 25% (p = 0.41). Median
+  input tokens 27,934 → 40,348 (CI of the mean difference +5,115 to +18,091);
+  tokens per success 163,753 → 156,616. The accuracy claim is supported; the
+  model used more tokens per issue with CodeOrbit. Turns with no usable tool
+  call: 336 without, 752 with; on the 146 pairs where neither session got
+  stuck (fewer than 5 such turns), median input tokens 24,583 → 30,804.
