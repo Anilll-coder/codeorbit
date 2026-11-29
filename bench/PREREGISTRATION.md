@@ -527,3 +527,26 @@ scratchpad pick, random.Random(71)):
   model used more tokens per issue with CodeOrbit. Turns with no usable tool
   call: 336 without, 752 with; on the 146 pairs where neither session got
   stuck (fewer than 5 such turns), median input tokens 24,583 → 30,804.
+
+### Added 2026-11-29, before any run on it: gpt-oss:20b with the ranked code in the issue (`--profile inject`)
+
+Exploration first (dev mode, runs 20261129T133108Z, 20261129T143051Z,
+20261129T151050Z; 60 issues, ids sha256 `fdbb97b11e2f2712…`, harness with the
+3-turn stall fix, commit 1863d53). No CodeOrbit tools; the ranked code is put
+in the first message. Function found 20 → 19 (4 gained / 5 lost); mean input
+tokens −7,800 per issue (95% bootstrap CI −14,817 to −788), −19%; turns 603 →
+475; fewer tokens on 40 of 60. Multilingual gained (28% → 38%), Python and
+JS/TS lost on issues that do not name code (33% → 14%, 0 / 4). Exploration,
+not a claim.
+
+Test: `MODE='main2'`, `PROFILE='inject'`, gpt-oss:20b, both conditions, the
+same 200 issues as the second test. 40 of them were in the dev run above, so
+the analysis is on the other ~160 only (dev ids excluded by the hash above).
+
+- Primary: the mean paired input-token difference (with − without) is below
+  zero with its 95% bootstrap CI excluding zero.
+- Accuracy: function found, exact McNemar; accuracy is said to hold if the
+  95% CI of the difference has its lower bound above −5 points.
+- Also reported: median tokens, turns, tokens per success, named vs unnamed
+  issues, and each part (Multilingual, Python, JS/TS). Reported whatever it
+  shows.
