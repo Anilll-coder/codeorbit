@@ -473,3 +473,24 @@ found; reported whatever it shows.
   the second test from the first issue, with the retry fix throughout. The
   complete rerun is the one analysed. The earlier partial runs (78 pairs) are
   kept as they are and compared with the rerun on the issues both have.
+
+### Added 2026-11-29, before any run on it: replicating the prompt hook (Claude Code, Sonnet)
+
+The hook cut Sonnet's input tokens on the first 30 held-out issues (outcome
+above). Replication with the current code (commit 2309639; codeorbit/hook.py is
+unchanged since that test) on 30 issues that no run of any model has touched
+(every id in bench/agent_runs and the Kaggle tests' samples excluded;
+scratchpad pick, random.Random(71)):
+
+- 20 Verified, not Lite (sha256 `7d38c34d5664aa46…`): astropy__astropy-13977 astropy__astropy-8707 django__django-11276 django__django-11790 django__django-13195 django__django-13417 django__django-13513 django__django-14404 django__django-15525 django__django-15973 matplotlib__matplotlib-25479 pydata__xarray-4075 pydata__xarray-4356 pydata__xarray-4629 pydata__xarray-6992 scikit-learn__scikit-learn-13135 sphinx-doc__sphinx-10323 sphinx-doc__sphinx-9673 sympy__sympy-15976 sympy__sympy-23824
+- 10 Multilingual from large repos. The six repos used before have only one
+  unused issue left, so these come from ten other large repos, named before
+  sampling: laravel/framework, mrdoob/three.js, redis/redis,
+  prometheus/prometheus, nushell/nushell, micropython/micropython,
+  fastlane/fastlane, rubocop/rubocop, projectlombok/lombok,
+  javaparser/javaparser (`25c75857e07f63ec…`): fastlane__fastlane-19207 javaparser__javaparser-4561 laravel__framework-52684 laravel__framework-53206 micropython__micropython-10095 mrdoob__three.js-27395 nushell__nushell-12901 nushell__nushell-13246 nushell__nushell-13831 rubocop__rubocop-13375
+- Claude Code, Sonnet, `cli_agent_eval.py --inject`, both conditions,
+  harness defaults. Same claim and measures as before: mean and median input
+  tokens (paired difference, 95% bootstrap CI), cost, function found. The
+  replication succeeds if the mean paired difference is below zero with its CI
+  excluding zero; reported whatever it shows.
