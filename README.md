@@ -526,7 +526,34 @@ any agent ran
   about twice the input tokens per issue (it called `codeorbit_explore` about
   ten times per issue), but spends slightly fewer tokens per bug it finds - and
   on issues that name no code, about a third.
-- One small model, one run. For a strong model, see the next section.
+- For a strong model, see the next section.
+
+**A second model, on 200 fresh issues.** The same test with gpt-oss:20b on
+Kaggle, on issues neither test had used (100 Multilingual in Go, Java, Rust,
+PHP, Ruby and C/C++; 72 Python; 28 JavaScript/TypeScript), with the analysis
+fixed first
+([pre-registration](bench/PREREGISTRATION.md), runs
+[Multilingual](bench/agent_runs/20261129T043648Z-agent-gpt-oss-20b-shard1of2),
+[Python](bench/agent_runs/20261129T072632Z-agent-gpt-oss-20b-shard1of2),
+[JS/TS](bench/agent_runs/20261129T092630Z-agent-gpt-oss-20b-shard1of2)):
+
+| 199 issues | without CodeOrbit | with CodeOrbit | gained / lost | exact McNemar p |
+|---|---|---|---|---|
+| a changed function in the answer | 26% | **35%** | 29 / 12 | 0.012 |
+| ... as the first answer | 26% | **33%** | 27 / 13 | 0.038 |
+| issues that name the code (75) | 35% | **51%** | 15 / 3 | 0.008 |
+| issues that do not (124) | 21% | 25% | 14 / 9 | 0.41 |
+| input tokens per issue (median) | 27,934 | 40,348 | | |
+| input tokens per success | 163,753 | 156,616 | | |
+
+- **The accuracy gain replicates** on a second model and in other languages
+  (Multilingual alone: 20% → 31%, p = 0.041).
+- **The extra tokens are mostly turns that did nothing.** With CodeOrbit's eight
+  tools in its prompt, gpt-oss more often answered without a usable tool call
+  (752 such turns against 336) and was nudged until the turn cap. Where neither
+  session got stuck, the median cost was 25% higher, not 44%. The harness now
+  asks for the answer after three such turns, and a profile with no tools at all
+  (`--profile inject`, the ranked code put in the issue) is the next test.
 
 ### With a strong agent: Claude Code (Sonnet)
 
