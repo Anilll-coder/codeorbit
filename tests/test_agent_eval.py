@@ -141,3 +141,31 @@ def test_a_turn_ollama_cannot_answer_ends_the_episode_not_the_run(tmp_path, monk
                      len, 7, "http://x", None)
     assert rec["stop"] == "server_error" and rec["answer"] is None
     assert calls == [7, 8, 9, 10]                 # retried with other seeds
+
+
+def test_answers_written_as_text_are_read_as_finish():
+    # the three shapes gpt-oss:20b wrote instead of a finish call
+    for text in ('finish({"locations":["a.py:f"]})', 'finish: { "locations": ["a.py:f"] }',
+                 '{"locations":["a.py:f"]}', 'functions.finish({"locations":["a.py:f"]})'):
+        assert ae._calls({"content": text}) == [("finish", {"locations": ["a.py:f"]})], text
+    assert ae._calls({"content": 'grep({"pattern": "x"})'}) == [("grep", {"pattern": "x"})]
+    assert ae._calls({"content": 'the config is {"a": 1}'}) == []
+
+
+def test_turns_without_a_tool_call_end_in_a_request_to_finish(tmp_path, monkeypatch):
+    seen = []
+
+    def fake_chat(model, messages, tools, seed, url):
+        seen.append([t["function"]["name"] for t in tools])
+        if tools == [ae.FINISH]:
+            return {"message": {"role": "assistant", "content": "", "tool_calls": [
+                {"function": {"name": "finish", "arguments": {"locations": ["a.py:f"]}}}]}}
+        return {"message": {"role": "assistant", "content": "", "thinking": "hmm"},
+                "done_reason": "stop"}
+
+    monkeypatch.setattr(ae, "chat", fake_chat)
+    monkeypatch.setattr(ae, "PROFILE", "full")
+    rec = ae.episode("m", "without", "issue", ae.Workspace(tmp_path), len, 0, "", None)
+    assert rec["turns"] == ae.STALL_TURNS + 1 and rec["answer"] == ["a.py:f"]
+    assert rec["stop"] == "finish" and len(rec["malformed_samples"]) == ae.STALL_TURNS
+    assert rec["malformed_samples"][0]["thinking"] == "hmm"

@@ -494,3 +494,12 @@ scratchpad pick, random.Random(71)):
   tokens (paired difference, 95% bootstrap CI), cost, function found. The
   replication succeeds if the mean paired difference is below zero with its CI
   excluding zero; reported whatever it shows.
+- 2026-11-29, harness change for later runs (not the gpt-oss second test, whose
+  session cloned the code before it): in the first part of that test (78
+  pairs), 90% of the extra input tokens with CodeOrbit came from 21 sessions
+  where gpt-oss:20b kept answering without a usable tool call (338 such turns
+  with CodeOrbit, 56 without) until the 20-turn cap - empty replies, or the
+  answer written as text (`finish({...})`, `finish: {...}`, a bare
+  `{"locations": [...]}`). The harness now reads those text shapes as calls,
+  asks for the answer after 3 such turns in a row (both conditions), and keeps
+  up to 3 of them per session to show what the model sent.

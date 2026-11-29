@@ -71,6 +71,12 @@ NUDGE = ("Use one of the tools to keep exploring, or call finish with the "
          "locations.")
 LAST_TURN = ("You are out of turns. Call finish now with your best locations, "
              "most likely first.")
+# After this many turns in a row with no tool call, the model is told to finish
+# (the same message as at the turn cap). gpt-oss:20b in the second test: 21
+# sessions with CodeOrbit's tools spent most of their 20 turns this way, each
+# turn re-sending the whole conversation plus a nudge.
+STALL_TURNS = 3
+MALFORMED_SAMPLES = 3       # such turns kept per session, to see what the model sent
 FULL = ("The conversation is close to the context limit. Call finish now with "
         "your best locations, most likely first.")
 
@@ -256,8 +262,17 @@ class ServerTurnError(Exception):
     """Ollama kept answering 500 for this turn."""
 
 
+_NAMED_ARGS = re.compile(r"([A-Za-z_][\w.]*)\s*(?:\(|:)\s*$")
+
+
 def inline_calls(text: str) -> list[dict]:
-    """Tool calls a model wrote as JSON in its text instead of as tool calls."""
+    """Tool calls a model wrote as JSON in its text instead of as tool calls.
+
+    Besides {"name": ..., "arguments": ...}, gpt-oss:20b wrote its answer as
+    `finish({"locations": [...]})`, `finish: {...}` or a bare
+    {"locations": [...]} - and, unread, the harness nudged it again, often until
+    the turn cap (bench/agent_runs, the second gpt-oss test: 90% of the extra
+    input tokens with CodeOrbit came from sessions stuck like this)."""
     calls, dec, i = [], json.JSONDecoder(), 0
     while (i := text.find("{", i)) != -1:
         try:
@@ -273,6 +288,13 @@ def inline_calls(text: str) -> list[dict]:
                 except ValueError:
                     args = {}
             calls.append({"function": {"name": obj["name"], "arguments": args}})
+        elif isinstance(obj, dict):
+            named = _NAMED_ARGS.search(text[max(0, i - 60):i])
+            if named:                   # name({...}) or name: {...}
+                name = named.group(1).split(".")[-1]   # functions.finish -> finish
+                calls.append({"function": {"name": name, "arguments": obj}})
+            elif "locations" in obj:    # the answer on its own
+                calls.append({"function": {"name": "finish", "arguments": obj}})
         i = end
     return calls
 
@@ -358,6 +380,7 @@ def episode(model: str, condition: str, issue: str, ws: Workspace, count,
            "answer": None, "stop": "turns", "malformed": 0}
     t0 = time.perf_counter()
     forced = False
+    stalled = 0                         # turns in a row without a tool call
     for turn in range(MAX_TURNS):
         ctx = count(conversation_text(messages, tools))
         if not forced and (turn == MAX_TURNS - 1 or ctx > NUM_CTX - CTX_RESERVE):
@@ -388,6 +411,12 @@ def episode(model: str, condition: str, issue: str, ws: Workspace, count,
         rec["final_text"] = (msg.get("content") or "")[-1500:]
         if not calls:
             rec["malformed"] += 1
+            stalled += 1
+            if len(rec.setdefault("malformed_samples", [])) < MALFORMED_SAMPLES:
+                rec["malformed_samples"].append({
+                    "turn": turn, "content": (msg.get("content") or "")[:400],
+                    "thinking": (msg.get("thinking") or "")[-400:],
+                    "done_reason": resp.get("done_reason")})
             if forced:
                 # Told to answer, it answered in prose instead of calling finish
                 # (qwen3:14b did this in the pilot). The locations it wrote are its
@@ -396,8 +425,14 @@ def episode(model: str, condition: str, issue: str, ws: Workspace, count,
                 rec["answer"] = locs or None
                 rec["stop"] = "text_answer" if locs else "no_answer"
                 break
+            if stalled >= STALL_TURNS:  # nudging is not working: ask for the answer
+                messages.append({"role": "user", "content": LAST_TURN})
+                tools = [FINISH]
+                forced = True
+                continue
             messages.append({"role": "user", "content": NUDGE})
             continue
+        stalled = 0
         done = False
         for name, args in calls:
             rec["tool_calls"][name] = rec["tool_calls"].get(name, 0) + 1
@@ -609,7 +644,7 @@ def run(args) -> None:
             "run": {"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     "model": args.model, "conditions": list(CONDITIONS),
                     "profile": args.profile,
-                    "seed": args.seed_runs, "temperature": 0, "think": think_setting(args.model), "num_predict": num_predict(args.model),
+                    "seed": args.seed_runs, "temperature": 0, "think": think_setting(args.model), "num_predict": num_predict(args.model), "stall_turns": STALL_TURNS,
                     "num_ctx": NUM_CTX, "max_turns": MAX_TURNS, "tool_chars": TOOL_CHARS,
                     "grep_matches": GREP_MATCHES, "read_lines": READ_LINES,
                     "question_chars": swe.QUESTION_CHARS, "embed": args.embed,
