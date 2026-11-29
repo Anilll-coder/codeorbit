@@ -503,3 +503,15 @@ scratchpad pick, random.Random(71)):
   `{"locations": [...]}`). The harness now reads those text shapes as calls,
   asks for the answer after 3 such turns in a row (both conditions), and keeps
   up to 3 of them per session to show what the model sent.
+- Replication outcome (runs 20261129T082935Z, 20261129T084636Z, 30 issues):
+  function found 29 → 29 (0 / 0), file found 30 → 30; mean input tokens
+  29,352 → 28,797 (paired difference −555, 95% bootstrap CI −2,974 to +1,769;
+  fewer on 16 of 30); median 27,641 → 27,632; turns 120 → 105; cost $1.45 →
+  $1.51. **The replication fails**: the CI includes zero. Not pre-registered,
+  for context only: over all 60 hook issues the mean difference is −2,866
+  (CI −5,949 to −408), −8.5% of input tokens; split by what grep alone cost,
+  the costlier 30 issues show −13% and the cheaper 30 none, but a split on the
+  without-condition's own tokens favours a negative difference by regression
+  to the mean, so this is a hypothesis, not a finding. These replication issues
+  were cheaper for grep alone than the first test's (mean 29k vs 38k; large
+  repos 34k vs 58k).

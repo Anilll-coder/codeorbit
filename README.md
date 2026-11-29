@@ -539,13 +539,13 @@ functions to change. Three ways of adding CodeOrbit were tried:
 |---|---|---|
 | the full MCP server (8 tools)* | **+9%** mean (Python), **+64%** mean (large repos) | costs more: tool definitions and extra turns |
 | a lean MCP server (2 tools, grep-sized answers) | −3% mean, 95% CI spans zero | no measurable saving |
-| **a prompt hook (`codeorbit hook`, no tools)** | **−14% mean**, 95% CI excludes zero | saves tokens |
+| **a prompt hook (`codeorbit hook`, no tools)** | −14% mean on the first 30 held-out issues (CI excludes zero); −2% on a replication (CI spans zero) | a smaller saving than first measured, on costly issues |
 
 \* These runs used an older CodeOrbit build installed on PATH, not this
 repository's code ([note](bench/agent_runs/20261127T123322Z-claude-sonnet/NOTE.md)).
 Since then the harness runs the repository's own code and records its hash.
 
-The hook is the one that pays. It adds the ranked locations and the best
+The hook is the only one that saved tokens. It adds the ranked locations and the best
 match's relevant lines (about 500 tokens) to the request before the model's
 first turn, so there is nothing to call and no extra turn. It was run once on
 16 dev issues, then tested on 30 held-out issues no hook or lean run had touched,
@@ -572,6 +572,30 @@ runs [Python](bench/agent_runs/20261128T144755Z-claude-sonnet-inject),
   tokens saved are cached prompt tokens, which Claude Code bills cheaply.
 - One model, 30 issues, localisation only (the agent names the code; it does
   not write the fix).
+
+**Replication: the saving did not hold up at that size.** The same test, with
+the success rule written down first, on 30 issues no run of any model had
+touched (20 Python, 10 from other large repos: laravel, three.js, nushell,
+micropython, ...; runs
+[Python](bench/agent_runs/20261129T082935Z-claude-sonnet-inject),
+[large repos](bench/agent_runs/20261129T084636Z-claude-sonnet-inject)):
+
+| 30 replication issues | grep alone | with the hook |
+|---|---|---|
+| a changed function named | 29 / 29 | 29 / 29 |
+| input tokens per issue, mean | 29,352 | 28,797 (−555; 95% CI −2,974 to +1,769) |
+| input tokens per issue, median | 27,641 | 27,632 |
+| turns, total | 120 | 105 |
+| cost, total | $1.45 | $1.51 |
+
+The CI includes zero, so the replication fails. These issues were cheaper for
+grep alone (mean 29k against 38k; large repos 34k against 58k), and where grep
+finds the code in three turns there is little to save. Over all 60 issues the
+hook used 8.5% fewer input tokens (CI −5,949 to −408 per issue) and 11% fewer
+turns, at the same accuracy and about the same cost. That pooled figure was not
+the pre-registered test. **What holds: the hook never hurt accuracy and never
+cost much more; it saves tokens on some issues, mostly costly ones, and not on
+average on every sample.**
 
 To use it, index the project and turn the hook on:
 

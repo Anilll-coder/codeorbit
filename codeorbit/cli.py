@@ -1048,8 +1048,8 @@ def install_hook(
     """Turn on the prompt hook for Claude Code: each request arrives with the code it is about.
 
     Writes `codeorbit hook` as a UserPromptSubmit hook, merged into the
-    settings file - other settings and hooks are left as they were. On 30
-    held-out issues this cut Sonnet's input tokens 14% at the same accuracy.
+    settings file - other settings and hooks are left as they were. On 60
+    held-out issues it cut Sonnet's input tokens 8.5% at the same accuracy.
     """
     from . import hook_config
 

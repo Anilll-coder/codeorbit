@@ -1,0 +1,66 @@
+{
+  "dataset": {
+    "name": "swebench-multilingual",
+    "source": "SWE-bench/SWE-bench_Multilingual",
+    "sha256": "7d0c845f69bf890b0d85286655e5c69b74b5488311b8d802476f3bece2aefb54",
+    "selection": {
+      "split": "multilingual",
+      "repos": null,
+      "instances": "fastlane__fastlane-19207,javaparser__javaparser-4561,laravel__framework-52684,laravel__framework-53206,micropython__micropython-10095,mrdoob__three.js-27395,nushell__nushell-12901,nushell__nushell-13246,nushell__nushell-13831,rubocop__rubocop-13375",
+      "limit": null,
+      "sample": null,
+      "seed": 0,
+      "exclude_split": null,
+      "exclude_sample": null,
+      "exclude_seed": 0,
+      "langs": null
+    }
+  },
+  "codeorbit": {
+    "commit": "aabb9d0a9ea20267aa26874ceecc9261fd9db444",
+    "dirty": false
+  },
+  "run": {
+    "utc": "2026-11-29T08:46:36+00:00",
+    "agent": "claude-code",
+    "agent_version": "2.1.332 (Claude Code)",
+    "model": "sonnet",
+    "conditions": [
+      "without",
+      "with"
+    ],
+    "max_turns": 20,
+    "embed": false,
+    "base_tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "codeorbit_tools": [],
+    "profile": "inject",
+    "mcp_code": {
+      "path": "C:\\Users\\anilk\\Desktop\\major_project\\codeorbit\\codeorbit",
+      "sha1_of_py": "4be35bd26a53"
+    },
+    "tokenizer_for_tool_tokens": "hf microsoft/Phi-4-mini-instruct (tokenizers 0.23.3)",
+    "tasks_selected": 10,
+    "complete": true,
+    "models_seen": [
+      "claude-sonnet-5-5"
+    ],
+    "wall_s": 690.2
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "codeorbit": "0.1.0",
+      "tree-sitter": "0.26.1",
+      "tree-sitter-language-pack": "1.25.2",
+      "tree-sitter-python": "0.25.0",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-typescript": "0.23.2",
+      "tokenizers": "0.23.3"
+    }
+  }
+}
