@@ -1,0 +1,73 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/7] django__django-11333
+    without: fn 4t 8510tok 27.5s | with: fn 6t 22192tok 160.1s
+[2/7] django__django-13023
+    with: fn 6t 8115tok 16.2s | without: fn 9t 15366tok 22.3s
+[3/7] django__django-15629
+    without: miss 3t 6293tok 12.8s | with: miss 9t 25167tok 24.6s
+[4/7] django__django-15863
+    with: fn 3t 4115tok 10.2s | without: fn 4t 11300tok 13.5s
+[5/7] pydata__xarray-4356
+    without: fn 4t 7945tok 12.5s | with: file 3t 6976tok 10.7s
+[6/7] sphinx-doc__sphinx-7454
+    with: miss 14t 111450tok 92.6s | without: miss 15t 133004tok 89.8s
+[7/7] sympy__sympy-13551
+    without: fn 11t 39284tok 40.8s | with: miss 3t 3285tok 9.8s
+
+wrote /kaggle/working/codeorbit-agent-runs/20261129T143051Z-agent-gpt-oss-20b-inject-shard2of2
+
+=== gpt-oss:20b  (20261129T143051Z-agent-gpt-oss-20b-inject-shard2of2)
+
+all tasks: 7 tasks with both runs (7 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      71%      43%   -57% to +0%                0         2   0.500
+function first              71%      43%   -57% to +0%                0         2   0.500
+all functions found         57%      29%   -57% to +0%                0         2   0.500
+file found                  71%      57%   -43% to +0%                0         1   1.000
+file first                  71%      57%   -43% to +0%                0         1   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    11,300    8,115   -18,665 to +6,955           5/7
+output tokens (median)      274       90   -157 to +42                 6/7
+tool output tokens (median)    2,617      326   -3,200 to -254              6/7
+turns (median)                4        6   -4 to +2                    5/7
+seconds (median)             22       16   -12 to +57                  4/7
+tokens per success       44,631   60,786
+gave an answer              86%      86%
+tool calls (with): read_file 14, grep 12, finish 6, search 2, list_dir 2
+
+named issues: 3 tasks with both runs (3 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)     100%     100%   +0% to +0%                 0         0   1.000
+function first             100%     100%   +0% to +0%                 0         0   1.000
+all functions found         67%      67%   +0% to +0%                 0         0   1.000
+file found                 100%     100%   +0% to +0%                 0         0   1.000
+file first                 100%     100%   +0% to +0%                 0         0   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    11,300    8,115   -7,251 to +13,682           2/3
+output tokens (median)      274       90   -244 to -5                  3/3
+tool output tokens (median)    2,251      251   -3,657 to -1,925            3/3
+turns (median)                4        6   -3 to +2                    2/3
+seconds (median)             22       16   -6 to +133                  2/3
+tokens per success       11,956   11,606
+gave an answer             100%     100%
+tool calls (with): read_file 6, finish 3
+
+unnamed issues: 4 tasks with both runs (4 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      50%       0%   -100% to +0%               0         2   0.500
+function first              50%       0%   -100% to +0%               0         2   0.500
+all functions found         50%       0%   -100% to +0%               0         2   0.500
+file found                  50%      25%   -75% to +0%                0         1   1.000
+file first                  50%      25%   -75% to +0%                0         1   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    23,614   16,072   -28,776 to +8,952           3/4
+output tokens (median)      187      152   -192 to +131                3/4
+tool output tokens (median)    3,806    2,632   -3,724 to +863              3/4
+turns (median)                8        6   -6 to +4                    3/4
+seconds (median)             27       18   -23 to +8                   2/4
+tokens per success       93,644        -
+gave an answer              75%      75%
+tool calls (with): grep 12, read_file 8, finish 3, search 2, list_dir 2

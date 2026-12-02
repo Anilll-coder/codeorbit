@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/7] axios__axios-5892
+    without: file 4t 5898tok 12.1s | with: miss 6t 11040tok 17.8s
+[2/7] babel__babel-14532
+    with: miss 1t 55646tok 4.0s | without: miss 20t 80919tok 62.7s
+[3/7] facebook__docusaurus-9183
+    without: miss 10t 13491tok 18.5s | with: miss 1t 1586tok 6.8s
+[4/7] immutable-js__immutable-js-2006
+    with: file 14t 57899tok 68.3s | without: file 16t 118518tok 76.8s
+[5/7] preactjs__preact-2896
+    without: miss 7t 12825tok 26.7s | with: miss 5t 11744tok 21.8s
+[6/7] preactjs__preact-3010
+    with: file 19t 141221tok 95.6s | without: file 13t 56043tok 55.3s
+[7/7] preactjs__preact-4245
+    without: file 11t 30101tok 44.8s | with: file 1t 1572tok 3.6s
+
+wrote /kaggle/working/codeorbit-agent-runs/20261129T151050Z-agent-gpt-oss-20b-inject-shard2of2
+
+=== gpt-oss:20b  (20261129T151050Z-agent-gpt-oss-20b-inject-shard2of2)
+
+all tasks: 7 tasks with both runs (6 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)       0%       0%   +0% to +0%                 0         0   1.000
+function first               0%       0%   +0% to +0%                 0         0   1.000
+all functions found          0%       0%   +0% to +0%                 0         0   1.000
+file found                  57%      43%   -43% to +0%                0         1   1.000
+file first                  57%      43%   -43% to +0%                0         1   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    30,101   11,744   -32,662 to +29,399          5/7
+output tokens (median)      211      100   -236 to +43                 4/7
+tool output tokens (median)    4,018    1,873   -4,194 to +918              4/7
+turns (median)               11        5   -11 to +1                   5/7
+seconds (median)             45       18   -33 to +11                  5/7
+tokens per success            -        -
+gave an answer             100%     100%
+tool calls (with): read_file 15, grep 9, search 8, finish 7, list_dir 2, apply_patch 2
+
+unnamed issues: 7 tasks with both runs (6 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)       0%       0%   +0% to +0%                 0         0   1.000
+function first               0%       0%   +0% to +0%                 0         0   1.000
+all functions found          0%       0%   +0% to +0%                 0         0   1.000
+file found                  57%      43%   -43% to +0%                0         1   1.000
+file first                  57%      43%   -43% to +0%                0         1   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    30,101   11,744   -32,662 to +29,399          5/7
+output tokens (median)      211      100   -236 to +43                 4/7
+tool output tokens (median)    4,018    1,873   -4,194 to +918              4/7
+turns (median)               11        5   -11 to +1                   5/7
+seconds (median)             45       18   -33 to +11                  5/7
+tokens per success            -        -
+gave an answer             100%     100%
+tool calls (with): read_file 15, grep 9, search 8, finish 7, list_dir 2, apply_patch 2
