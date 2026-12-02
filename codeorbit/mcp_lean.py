@@ -35,6 +35,7 @@ INSTRUCTIONS = ("CodeOrbit: ranked code search over this repo's call graph. To l
 FIND_RESULTS = 6           # locations listed
 FIND_LINES = (4, 2)        # matching lines shown: the best match, each other one
 EXCERPT_LINES = 20        # the best match's focused lines
+EXCERPTS = 1              # how many of the best matches get an excerpt
 LINE_CHARS = 100
 SIG_CHARS = 90
 SHOW_LINES = 60
@@ -163,7 +164,7 @@ def find_text(root, conn, query_text: str) -> str:
             sig = sig[len(r["name"]):]          # "name(...)": the name is already there
         out.append(f"  {r['start_line']}-{r['end_line']} {r['kind']} {name}{sig}")
         if r["kind"] not in ("class", "module"):
-            if n == 0 and EXCERPT_LINES:
+            if n < EXCERPTS and EXCERPT_LINES:
                 out += _excerpt(root, r, terms)
             else:
                 out += _matching_lines(root, r, terms, FIND_LINES[1])

@@ -69,3 +69,23 @@ def test_a_new_process_trusts_the_saved_snapshot(project):
     assert freshness.refresh(project) == ["pkg/proxy.py"]
     freshness.forget()                               # a new process
     assert freshness.refresh(project) == []          # nothing re-checked as changed
+
+
+def test_a_session_is_not_given_the_same_code_twice(project):
+    ask = {"prompt": "proxy authorization header kept on redirect",
+           "cwd": str(project), "session_id": "s-1"}
+    assert "rebuild_proxy_auth" in run_hook(ask)
+    assert run_hook(ask) == ""                       # already shown this session
+    other = dict(ask, session_id="s-2")
+    assert "rebuild_proxy_auth" in run_hook(other)    # a new session gets it
+    assert "rebuild_proxy_auth" in run_hook(dict(ask, session_id=None))
+
+
+def test_code_that_moved_is_shown_again(project):
+    ask = {"prompt": "proxy authorization header kept on redirect",
+           "cwd": str(project), "session_id": "s-3"}
+    assert "rebuild_proxy_auth" in run_hook(ask)
+    f = project / "pkg" / "proxy.py"
+    f.write_text("\n\n\n" + f.read_text(encoding="utf-8"), encoding="utf-8")
+    freshness.forget()
+    assert "rebuild_proxy_auth" in run_hook(ask)

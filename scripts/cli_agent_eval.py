@@ -95,6 +95,22 @@ def mcp_command() -> list[str]:
             "sys.path[:] = [p for p in sys.path if p not in ('', '.')]; "
             "from codeorbit.entry import main; sys.argv[0] = 'codeorbit'; main()"]
 
+# `--chain`: the next issue in the same, continuing session.
+PROMPT_NEXT = """Next task, in the same repository. The working tree has moved on to the commit this issue was reported against, so files may differ from what you read before. Same rules: find the functions or methods that must change, do not edit any file and do not run any code, and end your reply with ANSWER: and up to 5 locations as before.
+
+Issue:
+{issue}
+"""
+
+
+def chains_of(tasks: list[dict], length: int) -> list[list[dict]]:
+    """Issues grouped into one continuing session per repository, oldest first:
+    `length` consecutive issues from each repository that has that many."""
+    by: dict[str, list[dict]] = {}
+    for t in sorted(tasks, key=lambda t: (t["repo"], t["created_at"])):
+        by.setdefault(t["repo"], []).append(t)
+    return [ts[:length] for _, ts in sorted(by.items()) if len(ts) >= length]
+
 
 def hook_command(where: Path) -> str:
     """`codeorbit hook`, run by this interpreter like the MCP server, as one
@@ -150,10 +166,13 @@ def parse_answer(text: str) -> list[str] | None:
 
 
 def session(binary: str, model: str, cond: str, prompt: str, dest: Path, cfg: Path,
-            max_turns: int, count) -> dict:
-    """One fresh Claude Code session; returns the episode record."""
+            max_turns: int, count, chain: list[str] | None = None) -> dict:
+    """One Claude Code session; returns the episode record. `chain` is
+    ["--session-id", id] to start a kept session or ["--resume", id] to go on
+    with one; without it the session is fresh and not kept."""
     cmd = [binary, "-p", prompt, "--model", model, "--max-turns", str(max_turns),
-           "--output-format", "stream-json", "--verbose", "--no-session-persistence",
+           "--output-format", "stream-json", "--verbose",
+           *(chain or ["--no-session-persistence"]),
            "--strict-mcp-config", "--tools", ",".join(BASE_TOOLS)]
     allowed = list(BASE_TOOLS)
     if cond == "with":
@@ -235,6 +254,7 @@ def parse_stream(out: str, seconds: float, count) -> dict:
         "tool_calls": tools, "stop": final.get("terminal_reason") or final.get("subtype"),
         "models": sorted((final.get("modelUsage") or {}).keys()),
         "cost_usd": final.get("total_cost_usd"),
+        "session_id": final.get("session_id"),
         "final_text": (text or "")[-1500:],
     }
 
@@ -360,7 +380,7 @@ def parse_opencode(out: str, seconds: float, count, err: str = "") -> dict:
 
 
 def run(args) -> None:
-    global LEAN, INJECT
+    global LEAN, INJECT, CONDITIONS
     opencode = args.agent == "opencode"
     binary = opencode_bin(args.binary) if opencode else claude_bin(args.binary)
     tok_name, count, tok_exact = bench.make_tokenizer(args.tokenizer)
@@ -377,6 +397,7 @@ def run(args) -> None:
                                                   meta["run"]["max_turns"])
         args.lean = meta["run"].get("profile") == "lean"
         args.inject = meta["run"].get("profile") == "inject"
+        args.chain = meta["run"].get("chain")
         if meta["run"].get("agent", "claude-code") != ("opencode" if opencode else "claude-code"):
             sys.exit(f"{out} was run with {meta['run'].get('agent')}; pass the same --agent")
         rows = [json.loads(l) for l in (out / "runs.jsonl").read_text(encoding="utf-8").splitlines() if l]
@@ -394,6 +415,10 @@ def run(args) -> None:
             meta["run"]["mcp_code_from_resume"] = now
     LEAN = bool(args.lean)
     INJECT = bool(args.inject)
+    if getattr(args, "only", None):
+        CONDITIONS = (args.only,)
+    elif args.resume and len(meta["run"]["conditions"]) == 1:
+        CONDITIONS = tuple(meta["run"]["conditions"])
     if LEAN and INJECT:
         sys.exit("--lean and --inject are different profiles: choose one")
     if (LEAN or INJECT) and opencode:
@@ -413,13 +438,16 @@ def run(args) -> None:
     tasks = swe.select(tasks, args.repos, args.instances, args.limit, args.sample, args.seed)
     if not tasks:
         sys.exit("no tasks selected")
+    if args.chain and opencode:
+        sys.exit("--chain is wired for Claude Code only")
 
     version = subprocess.run([binary, "--version"], capture_output=True, text=True).stdout.strip()
     agent = "opencode" if opencode else "claude-code"
     if not args.resume:
         out = Path(args.out).resolve() / (f"{stamp}-{'opencode' if opencode else 'claude'}-"
                                 f"{re.sub(r'[^A-Za-z0-9.]+', '-', args.model)}"
-                                f"{'-lean' if LEAN else '-inject' if INJECT else ''}")
+                                f"{'-lean' if LEAN else '-inject' if INJECT else ''}"
+                                f"{f'-chain{args.chain}' if args.chain else ''}")
         out.mkdir(parents=True, exist_ok=True)
         meta = {
             "dataset": {"name": f"swebench-{args.split}", "source": swe.SPLITS[args.split],
@@ -442,6 +470,9 @@ def run(args) -> None:
                     "base_tools": OC_BASE if opencode else BASE_TOOLS,
                     "codeorbit_tools": CO_TOOLS_LEAN if LEAN else [] if INJECT else CO_TOOLS,
                     "profile": "lean" if LEAN else "inject" if INJECT else "full",
+                    "chain": args.chain,
+                    "hook_env": {k: v for k, v in os.environ.items()
+                                 if k.startswith("CODEORBIT_HOOK")},
                     "mcp_code": mcp_code_version(),
                     "tokenizer_for_tool_tokens": tok_name, "tasks_selected": len(tasks),
                     "complete": False, "models_seen": []},
@@ -452,6 +483,17 @@ def run(args) -> None:
 
     cfg_dir = out / "_mcp"
     cfg_dir.mkdir(exist_ok=True)
+    if args.chain:
+        stopped, reason, wall = run_chains(args, binary, tasks, done, out, cfg_dir, count)
+        meta["run"]["complete"] = not stopped
+        meta["run"]["wall_s"] = round(meta["run"].get("wall_s", 0) + wall, 1)
+        (out / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        shutil.rmtree(cfg_dir, ignore_errors=True)
+        if reason:
+            print(f"\nstopped: {reason}\nresume with: python scripts/cli_agent_eval.py run "
+                  f"--resume {out}")
+        ae.report_runs([out])
+        return
     log = (out / "runs.jsonl").open("a", encoding="utf-8")
     t_start, stopped, reason = time.perf_counter(), False, ""
     seen_models = set(meta["run"].get("models_seen", []))
@@ -546,6 +588,103 @@ def run(args) -> None:
     ae.report_runs([out])
 
 
+def prepare(task: dict, args, cfg_dir: Path) -> dict | None:
+    """Check the issue's commit out, index it, and write the agent's config.
+    None if it cannot be used (reported)."""
+    owner, name = task["repo"].split("/")
+    dest = Path(args.checkouts) / f"{owner}__{name}"
+    try:
+        with swe.task_deadline(3600):
+            swe.checkout(f"https://github.com/{task['repo']}", task["base_commit"], dest)
+            index_project(dest)
+            resolve_project(dest)
+    except Exception as e:      # noqa: BLE001 - reported, never silently dropped
+        print(f"    skipped (setup): {type(e).__name__}: {e}", flush=True)
+        return None
+    hide_index(dest)
+    conn = db.connect(dest)
+    targets, files = swe.gold_targets(conn, task["patch"])
+    tfiles = ae.target_files(conn, targets)
+    if INJECT:
+        from codeorbit import rank
+        rank.bm25_for(dest, conn)
+    conn.close()
+    cfg = cfg_dir / f"{owner}__{name}.json"
+    if INJECT:
+        cfg.write_text(json.dumps({"hooks": {"UserPromptSubmit": [{"hooks": [
+            {"type": "command", "command": hook_command(cfg_dir)}]}]}}), encoding="utf-8")
+    else:
+        cfg.write_text(json.dumps({"mcpServers": {"codeorbit": {
+            "command": mcp_command()[0],
+            "args": mcp_command()[1:] + ["mcp", "--path", str(dest)]
+            + (["--lean"] if LEAN else [])}}}), encoding="utf-8")
+    return {"dest": dest, "cfg": cfg, "targets": targets, "files": files, "tfiles": tfiles}
+
+
+def run_chains(args, binary, tasks, done, out, cfg_dir, count):
+    """`--chain N`: per repository, one Claude Code session that is given N
+    issues one after another, as in a working day, in each condition. Between
+    issues the checkout moves to the next issue's commit and is re-indexed;
+    the session keeps everything it read before. Each issue is a row, with
+    its place in the chain; its tokens are those of that request only, which
+    include re-reading the session so far."""
+    import uuid
+    chains = chains_of(tasks, args.chain)
+    print(f"{len(chains)} chain(s) of {args.chain}: "
+          + ", ".join(c[0]["repo"] for c in chains), flush=True)
+    log = (out / "runs.jsonl").open("a", encoding="utf-8")
+    t0, stopped, reason = time.perf_counter(), False, ""
+    for ci, chain in enumerate(chains, 1):
+        conds = CONDITIONS if ci % 2 else CONDITIONS[::-1]
+        for cond in conds:
+            have = [(t["instance_id"], cond) in done for t in chain]
+            if all(have):
+                continue
+            if any(have):
+                stopped, reason = True, (f"chain {ci} ({cond}) is half done; a chain "
+                                         "cannot resume mid-session - remove its rows")
+                break
+            if args.max_hours and time.perf_counter() - t0 > args.max_hours * 3600:
+                stopped, reason = True, f"--max-hours {args.max_hours}"
+                break
+            sid = str(uuid.uuid4())
+            for pos, task in enumerate(chain):
+                iid = task["instance_id"]
+                print(f"[chain {ci}/{len(chains)} {cond} {pos + 1}/{len(chain)}] {iid}",
+                      flush=True)
+                prep = prepare(task, args, cfg_dir)
+                if prep is None or not prep["files"]:
+                    stopped, reason = True, f"{iid}: cannot be prepared; chain broken"
+                    break
+                text = task["problem_statement"][:swe.QUESTION_CHARS]
+                prompt = (PROMPT if pos == 0 else PROMPT_NEXT).format(issue=text)
+                flags = ["--session-id", sid] if pos == 0 else ["--resume", sid]
+                rec = session(binary, args.model, cond, prompt, prep["dest"], prep["cfg"],
+                              args.max_turns, count, chain=flags)
+                if "error" in rec:
+                    stopped, reason = True, rec["error"]
+                    break
+                kind = swe.question_kind(task["problem_statement"], prep["targets"])
+                row = {"question_id": iid, "repo": task["repo"], "kind": kind,
+                       "condition": cond, "chain": ci, "chain_pos": pos + 1,
+                       "chain_session": sid,
+                       "targets": prep["targets"], "files": prep["files"],
+                       "target_files": prep["tfiles"],
+                       **rec, **ae.score_answer(rec["answer"], prep["targets"],
+                                                prep["tfiles"], prep["files"])}
+                log.write(json.dumps(row) + "\n")
+                log.flush()
+                print(f"    {'fn' if row['fn_hit'] else 'file' if row['file_hit'] else 'miss'}"
+                      f" {row['turns']}t {row['input_tokens']}tok ${row['cost_usd']}",
+                      flush=True)
+            if stopped:
+                break
+        if stopped:
+            break
+    log.close()
+    return stopped, reason, time.perf_counter() - t0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -573,6 +712,11 @@ def main() -> None:
     r.add_argument("--lean", action="store_true", help="CodeOrbit's lean MCP profile (Claude Code)")
     r.add_argument("--inject", action="store_true",
                    help="CodeOrbit as a prompt hook, no tools (Claude Code)")
+    r.add_argument("--only", choices=list(CONDITIONS),
+                   help="run one condition only, e.g. a variant's 'with' against a "
+                        "baseline run's 'without'")
+    r.add_argument("--chain", type=int,
+                   help="give N issues per repository to one continuing session (Claude Code)")
     r.add_argument("--binary", "--claude", dest="binary", help="path to the agent's binary")
     args = ap.parse_args()
     run(args)

@@ -119,3 +119,12 @@ def test_opencode_config_denies_everything_but_reading(tmp_path):
     with_ = ce.opencode_config("with", tmp_path, 20)
     assert with_["mcp"]["codeorbit"]["command"][-3:] == ["mcp", "--path", str(tmp_path)]
     assert with_["agent"]["build"]["permission"]["codeorbit_codeorbit_audit"] == "deny"
+
+
+def test_chains_are_consecutive_issues_of_one_repository_oldest_first():
+    t = lambda repo, i, day: {"repo": repo, "instance_id": i, "created_at": f"2020-01-{day:02d}"}
+    tasks = [t("a/x", "x3", 9), t("a/x", "x1", 1), t("b/y", "y1", 2), t("a/x", "x2", 5),
+             t("c/z", "z1", 1), t("c/z", "z2", 3)]
+    chains = ce.chains_of(tasks, 2)
+    assert [[x["instance_id"] for x in c] for c in chains] == [["x1", "x2"], ["z1", "z2"]]
+    assert ce.chains_of(tasks, 4) == []
