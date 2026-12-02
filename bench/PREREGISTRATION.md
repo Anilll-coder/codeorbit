@@ -594,3 +594,15 @@ keeps what it read. The hook remembers per session what it already showed
   found 55 = 55 (runs 20261202T152328Z, 20261202T154001Z); a variant with two
   40-line excerpts did not beat it (+5.1% tokens against the default, runs
   20261202T163519Z, 20261202T164737Z). The chain test uses the default hook.
+- Chain outcome (run 20261202T172139Z, 30 issues, 6 chains, one session id per
+  chain and condition throughout): mean input tokens per issue 63,284 →
+  51,397, paired difference −11,886 (95% cluster bootstrap over chains
+  −26,700 to −1,058), −18.8%; fewer on 17 of 30. **The primary claim is
+  supported.** Function found 29 → 29 (0 / 0). Cost $3.82 → $3.62 (−5%):
+  the tokens saved are mostly cache reads, billed at a tenth of the input
+  price, while output tokens were equal (27,559 vs 27,558). By position the
+  difference is +1,286, +1,956, −10,735, −14,900, −37,039 (positions 1-5,
+  6 issues each): no saving on the first two requests of a session, a growing
+  one after. Leaving out one chain at a time the saving is −9% (without
+  xarray, the largest) to −22%. With 6 chains the position trend is
+  descriptive, not tested.
