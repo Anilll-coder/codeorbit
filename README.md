@@ -624,6 +624,36 @@ the pre-registered test. **What holds: the hook never hurt accuracy and never
 cost much more; it saves tokens on some issues, mostly costly ones, and not on
 average on every sample.**
 
+**In a continuing session the saving grows.** The tests above give each issue
+a fresh session. In daily use one session takes request after request, so a
+pre-registered test gave one Claude Code session 5 issues in a row from the
+same repository, the checkout moving to each issue's commit in between, for 6
+repositories and 30 untouched issues (`--chain 5`; the hook remembers per
+session what it has shown and sends only what is new;
+[run](bench/agent_runs/20261202T172139Z-claude-sonnet-inject-chain5)):
+
+| 30 issues in 6 sessions of 5 | grep alone | with the hook |
+|---|---|---|
+| a changed function named | 29 / 30 | 29 / 30 |
+| input tokens per issue, mean | 63,284 | **51,397** (−18.8%; 95% CI −26,700 to −1,058, resampling sessions) |
+| fewer tokens with the hook | | 17 of 30 issues |
+| turns, total | 99 | 89 |
+| cost, total | $3.82 | $3.62 (−5%) |
+
+| request in the session | 1st | 2nd | 3rd | 4th | 5th |
+|---|---|---|---|---|---|
+| mean input tokens, grep alone | 25,556 | 42,585 | 64,568 | 81,319 | 102,390 |
+| with the hook | 26,842 | 44,541 | 53,833 | 66,419 | **65,350** |
+
+Whatever a request reads stays in the session and is re-sent with every later
+turn, so reading less early pays again on every request after it. The first two
+requests show no saving; by the fifth the hook uses 36% fewer tokens. Cost falls
+less than tokens (−5%) because the tokens saved are cached session history,
+billed at a tenth of the input price. Leaving out one repository at a time the
+saving is 9% to 22%; with 6 sessions, the trend by position is descriptive.
+The same hook on the 60 issues the small models were tested on, in fresh
+sessions: −10.9% input tokens (CI −7,842 to +361), −7% cost, 55 = 55 found.
+
 To use it, index the project and turn the hook on:
 
 ```bash
