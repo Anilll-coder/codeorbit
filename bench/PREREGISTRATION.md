@@ -550,3 +550,42 @@ the analysis is on the other ~160 only (dev ids excluded by the hash above).
 - Also reported: median tokens, turns, tokens per success, named vs unnamed
   issues, and each part (Multilingual, Python, JS/TS). Reported whatever it
   shows.
+
+### Added 2026-12-02, before any run on it: Claude Code (Sonnet) with the hook in a continuing session
+
+Every test so far gave each issue a fresh session. In daily use one session
+takes request after request, and the context it carries grows. Whether the
+hook's effect grows, holds or vanishes there is tested with `--chain 5`
+(scripts/cli_agent_eval.py, commit 094e8f2): per repository one Claude Code
+session is given 5 issues in the order they were reported; between issues the
+checkout moves to the next issue's commit and is re-indexed, and the session
+keeps what it read. The hook remembers per session what it already showed
+(codeorbit/hook.py) and sends only what is new or has moved.
+
+- Issues: 30 SWE-bench Verified issues outside Lite that no run has touched
+  (all of bench/agent_runs, the Kaggle samples and the dev lists excluded): 6
+  repositories drawn at random from those with 5 or more unused issues, and 5
+  consecutive unused issues from each (random.Random(83)); sha256 of the ids
+  `8b58e5ef6350b3f7…`: astropy__astropy-7166 astropy__astropy-7336
+  astropy__astropy-8872 astropy__astropy-13236 astropy__astropy-13579
+  django__django-11149 django__django-11206 django__django-11292
+  django__django-11299 django__django-11400 pydata__xarray-3095
+  pydata__xarray-3151 pydata__xarray-4966 pydata__xarray-7229
+  pydata__xarray-7233 scikit-learn__scikit-learn-10844
+  scikit-learn__scikit-learn-12585 scikit-learn__scikit-learn-12973
+  scikit-learn__scikit-learn-14141 scikit-learn__scikit-learn-15100
+  sphinx-doc__sphinx-8035 sphinx-doc__sphinx-8056 sphinx-doc__sphinx-8120
+  sphinx-doc__sphinx-8265 sphinx-doc__sphinx-8269 sympy__sympy-14711
+  sympy__sympy-15017 sympy__sympy-15349 sympy__sympy-16450 sympy__sympy-16886
+- Claude Code, Sonnet, `--inject --chain 5`, both conditions, harness
+  defaults. The hook's settings are its defaults at the commit the run
+  records; a change found on the dev issues before this run is recorded here
+  first.
+- Primary: input tokens per issue (that request's billed input, which
+  includes re-reading the session so far), mean paired difference with a 95%
+  bootstrap CI resampling whole chains (6 clusters). Also: total cost per
+  chain, function found (McNemar), and the difference by position 1-5 in the
+  chain - whether the effect grows or shrinks as the session goes on.
+- A mechanics pilot (does `--resume` keep the session, does the hook see the
+  same session id) runs first on 2 issues already used in the dev runs; it is
+  not analysed.
