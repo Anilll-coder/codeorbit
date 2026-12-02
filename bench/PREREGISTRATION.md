@@ -589,3 +589,8 @@ keeps what it read. The hook remembers per session what it already showed
 - A mechanics pilot (does `--resume` keep the session, does the hook see the
   same session id) runs first on 2 issues already used in the dev runs; it is
   not analysed.
+- 2026-12-02, before the chain run: on the 60 gpt-oss dev issues the default
+  hook gave Sonnet −10.9% input tokens (CI −7,842 to +361), −7% cost, function
+  found 55 = 55 (runs 20261202T152328Z, 20261202T154001Z); a variant with two
+  40-line excerpts did not beat it (+5.1% tokens against the default, runs
+  20261202T163519Z, 20261202T164737Z). The chain test uses the default hook.

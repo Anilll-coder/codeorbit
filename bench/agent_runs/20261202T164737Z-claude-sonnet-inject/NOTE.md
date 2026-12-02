@@ -1,0 +1,1 @@
+Dev variant, not a test: the hook with CODEORBIT_HOOK_EXCERPTS=2 CODEORBIT_HOOK_LINES=40 (two excerpts of 40 lines), 'with' only (--only with), on the 60 gpt-oss dev issues. Compared with the default hook's run on the same issues (20261202T152328Z, 20261202T154001Z): input tokens +5.1% (CI -1,335 to +4,095), cost +4%, function found 55 = 55. Not adopted.
