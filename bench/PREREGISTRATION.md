@@ -606,3 +606,16 @@ keeps what it read. The hook remembers per session what it already showed
   one after. Leaving out one chain at a time the saving is −9% (without
   xarray, the largest) to −22%. With 6 chains the position trend is
   descriptive, not tested.
+- Held-out inject outcome (runs 20261203T125938Z, 20261203T152926Z,
+  20261203T171923Z, commit c0a2f1f; 199 pairs, the 40 dev ids left out, 159
+  analysed): mean paired input-token difference −1,124 per issue (−3.4%; 95%
+  bootstrap CI −6,681 to +4,437; fewer on 89 of 159); median 18,998 → 21,904.
+  **The primary claim is not supported.** Function found 30% → 35% (22 / 15,
+  exact McNemar p = 0.32; CI of the difference −3 to +12 points): **accuracy
+  holds** by the rule above. By part: Multilingual 15% → 25%, tokens −17.5%
+  (CI −14,703 to +1,113); Python 48% → 48%, +12.6% (CI spans zero); JS/TS
+  (8 issues) 38% → 25%. Named issues 42% → 55% (p = 0.064), unnamed 22% → 20%.
+  Tokens per success 110,014 → 92,764; turns 1,410 → 1,319. Sessions at the
+  20-turn cap: 14 without, 10 with; the 10 most costly pairs for CodeOrbit add
+  850k tokens and the 10 cheapest save 795k, so a few capped sessions decide
+  the mean.

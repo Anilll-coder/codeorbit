@@ -1,0 +1,131 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/36] astropy__astropy-13398
+    without: fn 13t 77023tok 62.1s | with: miss 6t 23993tok 31.3s
+[2/36] astropy__astropy-14598
+    with: file 12t 58695tok 43.0s | without: file 7t 22242tok 29.8s
+[3/36] django__django-11138
+    without: fn 4t 10483tok 14.9s | with: fn 4t 10591tok 12.8s
+[4/36] django__django-11333
+    with: fn 6t 10342tok 26.4s | without: file 4t 8412tok 22.1s
+[5/36] django__django-11532
+    without: file 8t 27934tok 19.8s | with: file 6t 11630tok 15.8s
+[6/36] django__django-11728
+    with: fn 6t 13634tok 26.5s | without: fn 6t 6784tok 16.9s
+[7/36] django__django-12039
+    without: fn 6t 18998tok 19.1s | with: fn 4t 6968tok 18.0s
+[8/36] django__django-12143
+    with: fn 1t 1269tok 3.5s | without: fn 4t 4676tok 8.9s
+[9/36] django__django-12276
+    without: file 7t 8122tok 13.6s | with: file 4t 6546tok 11.7s
+[10/36] django__django-13449
+    with: miss 19t 148755tok 88.3s | without: miss 3t 6015tok 11.4s
+[11/36] django__django-14373
+    without: fn 6t 8711tok 14.7s | with: fn 1t 842tok 2.9s
+[12/36] django__django-14434
+    with: file 11t 37576tok 39.6s | without: fn 7t 10833tok 23.6s
+[13/36] django__django-14559
+    without: fn 4t 7313tok 9.7s | with: fn 7t 17356tok 24.8s
+[14/36] django__django-15127
+    with: miss 4t 9600tok 30.9s | without: miss 5t 6470tok 13.1s
+[15/36] django__django-15503
+    without: file 7t 27544tok 23.3s | with: file 3t 5680tok 8.7s
+[16/36] django__django-15863
+    with: fn 4t 4837tok 9.1s | without: file 4t 11303tok 13.5s
+[17/36] django__django-16429
+    without: fn 4t 5093tok 9.4s | with: fn 3t 4208tok 7.3s
+[18/36] django__django-16631
+    with: fn 1t 1123tok 5.6s | without: file 9t 33698tok 41.3s
+[19/36] django__django-16950
+    without: file 20t 72307tok 49.0s | with: file 20t 126427tok 81.1s
+[20/36] matplotlib__matplotlib-20859
+    with: fn 7t 14809tok 15.7s | without: file 7t 10967tok 13.9s
+[21/36] matplotlib__matplotlib-25287
+    without: fn 12t 29598tok 26.0s | with: file 5t 11234tok 11.5s
+[22/36] pydata__xarray-4687
+    with: miss 16t 87246tok 74.5s | without: file 9t 27242tok 22.0s
+[23/36] pylint-dev__pylint-4551
+    without: file 14t 28380tok 34.3s | with: file 12t 35947tok 42.6s
+[24/36] pylint-dev__pylint-6386
+    with: file 14t 61881tok 36.7s | without: file 8t 18906tok 19.9s
+[25/36] pylint-dev__pylint-8898
+    without: fn 20t 83997tok 48.7s | with: fn 20t 61376tok 40.2s
+[26/36] scikit-learn__scikit-learn-14053
+    with: fn 7t 23549tok 27.9s | without: file 6t 14001tok 21.1s
+[27/36] scikit-learn__scikit-learn-26323
+    without: fn 6t 12463tok 13.1s | with: fn 11t 42546tok 45.3s
+[28/36] sphinx-doc__sphinx-7889
+    with: file 5t 12842tok 29.0s | without: file 4t 5538tok 9.3s
+[29/36] sphinx-doc__sphinx-9591
+    without: miss 15t 74696tok 74.8s | with: miss 12t 43863tok 35.0s
+[30/36] sphinx-doc__sphinx-9711
+    with: fn 1t 1476tok 2.9s | without: fn 6t 18853tok 35.5s
+[31/36] sphinx-doc__sphinx-10614
+    without: fn 7t 20424tok 21.9s | with: miss 12t 42156tok 36.7s
+[32/36] sympy__sympy-13372
+    with: fn 2t 3163tok 8.6s | without: fn 8t 17710tok 20.0s
+[33/36] sympy__sympy-15599
+    without: file 2t 2218tok 4.6s | with: file 4t 5838tok 8.6s
+[34/36] sympy__sympy-18763
+    with: miss 3t 3986tok 9.1s | without: fn 7t 34637tok 18.9s
+[35/36] sympy__sympy-22914
+    without: file 7t 11923tok 13.0s | with: file 5t 9510tok 11.4s
+[36/36] sympy__sympy-24539
+    with: fn 3t 3993tok 6.4s | without: fn 3t 2750tok 6.4s
+
+wrote /kaggle/working/codeorbit-agent-runs/20261203T152926Z-agent-gpt-oss-20b-inject-shard2of2
+
+=== gpt-oss:20b  (20261203T152926Z-agent-gpt-oss-20b-inject-shard2of2)
+
+all tasks: 36 tasks with both runs (35 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      49%      49%   -17% to +17%               5         5   1.000
+function first              46%      49%   -14% to +20%               5         4   1.000
+all functions found         37%      34%   -17% to +11%               3         4   1.000
+file found                  92%      81%   -22% to -3%                0         4   0.125
+file first                  89%      81%   -19% to +0%                0         3   0.250
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    13,232   11,432   -5,173 to +16,380          17/36
+output tokens (median)      170      174   -120 to +69                21/36
+tool output tokens (median)    2,590    1,626   -1,598 to +364             22/36
+turns (median)                7        6   -2 to +1                   17/36
+seconds (median)             19       21   -4 to +11                  18/36
+tokens per success       46,195   56,713
+gave an answer             100%     100%
+tool calls (with): read_file 102, grep 55, finish 36, search 23, list_dir 10, apply_patch 1, write_file 1
+
+named issues: 19 tasks with both runs (19 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      53%      68%   -11% to +42%               5         2   0.453
+function first              47%      68%   +0% to +42%                5         1   0.219
+all functions found         47%      53%   -16% to +26%               3         2   1.000
+file found                  95%      84%   -26% to +0%                0         2   0.500
+file first                  89%      84%   -16% to +0%                0         1   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    10,967   14,809   -5,539 to +29,456           8/19
+output tokens (median)      176      184   -95 to +155                11/19
+tool output tokens (median)    2,200    1,420   -1,748 to +1,207           12/19
+turns (median)                6        6   -2 to +3                    6/19
+seconds (median)             17       26   -4 to +18                   8/19
+tokens per success       37,899   43,793
+gave an answer             100%     100%
+tool calls (with): read_file 60, grep 34, finish 19, search 8, list_dir 3
+
+unnamed issues: 17 tasks with both runs (16 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      44%      25%   -38% to +0%                0         3   0.250
+function first              44%      25%   -38% to +0%                0         3   0.250
+all functions found         25%      12%   -31% to +0%                0         2   0.500
+file found                  88%      76%   -29% to +0%                0         2   0.500
+file first                  88%      76%   -29% to +0%                0         2   0.500
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    18,998   10,591   -11,137 to +10,670          9/17
+output tokens (median)      168      129   -229 to +43                10/17
+tool output tokens (median)    2,630    1,686   -2,210 to +313             10/17
+turns (median)                7        5   -3 to +0                   11/17
+seconds (median)             20       16   -10 to +8                  10/17
+tokens per success       58,047   98,702
+gave an answer             100%     100%
+tool calls (with): read_file 42, grep 21, finish 17, search 15, list_dir 7, apply_patch 1, write_file 1

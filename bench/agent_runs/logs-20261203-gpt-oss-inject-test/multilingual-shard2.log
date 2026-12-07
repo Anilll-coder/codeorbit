@@ -1,0 +1,159 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/50] apache__druid-14092
+    without: file 6t 11096tok 16.1s | with: file 9t 29452tok 28.3s
+[2/50] apache__druid-15402
+    with: file 10t 46511tok 57.7s | without: miss 20t 57125tok 44.1s
+[3/50] apache__lucene-13170
+    without: fn 6t 12668tok 14.8s | with: fn 1t 1224tok 3.5s
+[4/50] apache__lucene-13704
+    with: fn 9t 31412tok 55.1s | without: miss 10t 41554tok 29.3s
+[5/50] astral-sh__ruff-15543
+    without: file 5t 17114tok 20.9s | with: file 8t 36729tok 55.2s
+[6/50] briannesbitt__carbon-2762
+    with: miss 9t 41050tok 30.9s | without: miss 12t 69442tok 35.3s
+[7/50] briannesbitt__carbon-3005
+    without: file 11t 62900tok 42.1s | with: miss 12t 68564tok 36.9s
+[8/50] caddyserver__caddy-4774
+    with: file 10t 37562tok 58.8s | without: file 8t 22751tok 19.9s
+[9/50] caddyserver__caddy-5404
+    without: fn 8t 23653tok 18.7s | with: fn 10t 39130tok 25.2s
+[10/50] caddyserver__caddy-5761
+    with: file 7t 12103tok 21.7s | without: file 4t 8931tok 18.5s
+[11/50] caddyserver__caddy-6051
+    without: fn 4t 9224tok 10.9s | with: file 1t 1372tok 4.5s
+[12/50] caddyserver__caddy-6370
+    with: file 1t 1394tok 11.5s | without: fn 6t 11824tok 54.8s
+[13/50] faker-ruby__faker-2970
+    without: file 5t 13180tok 12.9s | with: file 7t 22999tok 27.6s
+[14/50] fastlane__fastlane-20975
+    with: file 6t 23577tok 25.5s | without: miss 18t 78843tok 67.1s
+[15/50] fluent__fluentd-3631
+    without: miss 11t 33774tok 41.3s | with: miss 12t 39488tok 45.8s
+[16/50] fluent__fluentd-4030
+    with: fn 6t 10709tok 23.1s | without: file 4t 6971tok 12.9s
+[17/50] fmtlib__fmt-3272
+    without: miss 20t 128246tok 76.7s | with: file 12t 72115tok 55.2s
+[18/50] fmtlib__fmt-3750
+    with: file 17t 99285tok 81.3s | without: file 20t 114591tok 73.1s
+[19/50] fmtlib__fmt-3901
+    without: miss 3t 2458tok 8.7s | with: file 8t 14056tok 17.6s
+[20/50] gin-gonic__gin-3741
+    with: fn 3t 3047tok 6.0s | without: fn 4t 4176tok 7.3s
+[21/50] gohugoio__hugo-12171
+    without: miss 20t 99620tok 53.3s | with: miss 6t 27294tok 31.0s
+[22/50] gohugoio__hugo-12579
+    with: fn 5t 10565tok 13.5s | without: file 5t 10792tok 12.2s
+[23/50] hashicorp__terraform-35543
+    without: miss 10t 49615tok 34.7s | with: file 12t 52293tok 30.7s
+[24/50] jekyll__jekyll-8761
+    with: miss 7t 15980tok 18.9s | without: file 18t 76652tok 42.9s
+[25/50] jqlang__jq-2681
+    without: file 11t 57385tok 72.9s | with: miss 11t 46439tok 32.5s
+[26/50] laravel__framework-51195
+    with: fn 20t 72096tok 70.1s | without: file 14t 47317tok 52.5s
+[27/50] laravel__framework-52866
+    without: miss 3t 3874tok 26.8s | with: file 13t 71710tok 86.8s
+[28/50] nlohmann__json-4237
+    with: file 7t 35924tok 40.5s | without: file 11t 53805tok 43.1s
+[29/50] php-cs-fixer__php-cs-fixer-7663
+    without: miss 3t 4787tok 9.2s | with: file 19t 102015tok 83.1s
+[30/50] php-cs-fixer__php-cs-fixer-8331
+    with: fn 6t 24093tok 37.5s | without: file 6t 17018tok 18.8s
+[31/50] phpoffice__phpspreadsheet-3940
+    without: miss 8t 14863tok 30.9s | with: miss 7t 18407tok 29.3s
+[32/50] projectlombok__lombok-2792
+    with: fn 5t 16729tok 34.3s | without: miss 7t 30864tok 34.1s
+[33/50] projectlombok__lombok-3042
+    without: fn 6t 16577tok 23.0s | with: file 11t 37655tok 36.3s
+[34/50] projectlombok__lombok-3697
+    with: miss 4t 4614tok 9.1s | without: file 5t 17780tok 14.4s
+[35/50] prometheus__prometheus-10633
+    without: fn 3t 4964tok 7.7s | with: file 4t 10049tok 10.1s
+[36/50] reactivex__rxjava-7597
+    with: file 6t 21014tok 18.8s | without: fn 6t 17513tok 29.0s
+[37/50] redis__redis-10095
+    without: file 10t 33257tok 25.7s | with: fn 8t 28340tok 25.1s
+[38/50] redis__redis-11631
+    with: miss 12t 58237tok 41.2s | without: file 18t 113756tok 58.1s
+[39/50] rubocop__rubocop-13396
+    without: file 8t 51415tok 47.4s | with: file 5t 26782tok 51.2s
+[40/50] rubocop__rubocop-13560
+    with: fn 3t 4988tok 10.8s | without: fn 5t 11279tok 38.9s
+[41/50] rubocop__rubocop-13653
+    without: file 11t 34997tok 49.4s | with: file 7t 15016tok 18.0s
+[42/50] rubocop__rubocop-13680
+    with: file 8t 36090tok 78.3s | without: file 4t 16163tok 18.0s
+[43/50] rubocop__rubocop-13705
+    without: fn 3t 6142tok 40.4s | with: file 3t 5497tok 39.6s
+[44/50] sharkdp__bat-1892
+    with: miss 2t 2565tok 8.5s | without: file 9t 21227tok 21.6s
+[45/50] tokio-rs__axum-1730
+    without: miss 16t 86307tok 56.6s | with: file 15t 97915tok 116.5s
+[46/50] tokio-rs__tokio-4898
+    with: fn 4t 9237tok 10.7s | without: fn 8t 12374tok 15.4s
+[47/50] tokio-rs__tokio-6752
+    without: file 13t 40260tok 43.3s | with: fn 10t 25867tok 23.9s
+[48/50] tokio-rs__tokio-7139
+    with: fn 8t 21904tok 25.3s | without: file 8t 25915tok 26.1s
+[49/50] uutils__coreutils-6575
+    without: file 20t 92228tok 60.7s | with: file 7t 19226tok 34.7s
+[50/50] valkey-io__valkey-928
+    with: fn 1t 1894tok 26.9s | without: miss 12t 43638tok 48.9s
+
+wrote /kaggle/working/codeorbit-agent-runs/20261203T125938Z-agent-gpt-oss-20b-inject-shard2of2
+
+=== gpt-oss:20b  (20261203T125938Z-agent-gpt-oss-20b-inject-shard2of2)
+
+all tasks: 50 tasks with both runs (49 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      22%      31%   -8% to +24%               10         6   0.454
+function first              22%      31%   -8% to +24%               10         6   0.454
+all functions found         16%      22%   -8% to +20%                8         5   0.581
+file found                  70%      80%   -6% to +26%               11         6   0.332
+file first                  68%      78%   -6% to +26%               10         5   0.302
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    23,202   24,980   -14,094 to +2,474          29/50
+output tokens (median)      271      248   -82 to +67                 24/50
+tool output tokens (median)    3,602    3,122   -1,766 to -577             39/50
+turns (median)                8        7   -3 to +0                   27/50
+seconds (median)             30       30   -5 to +9                   27/50
+tokens per success      160,995   97,843
+gave an answer              94%      96%
+tool calls (with): read_file 156, grep 105, finish 48, search 29, list_dir 12, apply_patch 1
+
+named issues: 18 tasks with both runs (18 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      28%      44%   -11% to +44%               5         2   0.453
+function first              28%      44%   -11% to +44%               5         2   0.453
+all functions found         11%      28%   -6% to +39%                4         1   0.375
+file found                  83%      89%   -17% to +28%               3         2   1.000
+file first                  83%      89%   -17% to +28%               3         2   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    24,784   23,886   -18,712 to +2,122          11/18
+output tokens (median)      332      234   -238 to +7                 11/18
+tool output tokens (median)    3,388    2,485   -2,434 to -754             15/18
+turns (median)                8        8   -4 to +0                    9/18
+seconds (median)             29       26   -12 to +8                  11/18
+tokens per success      118,000   56,254
+gave an answer             100%      94%
+tool calls (with): read_file 57, grep 26, finish 17, search 8, list_dir 6
+
+unnamed issues: 32 tasks with both runs (31 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)      19%      23%   -16% to +23%               5         4   1.000
+function first              19%      23%   -16% to +23%               5         4   1.000
+all functions found         19%      19%   -19% to +19%               4         4   1.000
+file found                  62%      75%   -9% to +34%                8         4   0.388
+file first                  59%      72%   -6% to +31%                7         3   0.344
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    20,266   25,694   -15,983 to +6,950          18/32
+output tokens (median)      227      262   -32 to +140                13/32
+tool output tokens (median)    4,352    3,531   -1,710 to -114             24/32
+turns (median)                8        7   -3 to +1                   18/32
+seconds (median)             32       32   -5 to +14                  16/32
+tokens per success      196,824  145,375
+gave an answer              91%      97%
+tool calls (with): read_file 99, grep 79, finish 31, search 21, list_dir 6, apply_patch 1

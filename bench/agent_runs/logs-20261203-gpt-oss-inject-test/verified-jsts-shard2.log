@@ -1,0 +1,87 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/14] axios__axios-5316
+    without: file 9t 15560tok 25.6s | with: file 6t 10699tok 11.4s
+[2/14] babel__babel-13928
+    with: miss 19t 87672tok 51.2s | without: file 20t 68699tok 52.7s
+[3/14] babel__babel-15445
+    without: file 5t 14083tok 15.3s | with: file 4t 15096tok 12.6s
+[4/14] facebook__docusaurus-9183
+    with: miss 1t 1586tok 5.6s | without: miss 10t 13491tok 17.2s
+[5/14] facebook__docusaurus-10130
+    without: miss 13t 61546tok 37.9s | with: file 15t 114479tok 64.9s
+[6/14] immutable-js__immutable-js-2006
+    with: file 20t 132181tok 60.9s | without: file 17t 129061tok 81.9s
+[7/14] preactjs__preact-2896
+    without: miss 4t 5337tok 16.0s | with: miss 4t 8246tok 14.9s
+[8/14] preactjs__preact-3010
+    with: miss 4t 6027tok 9.4s | without: file 16t 66988tok 43.5s
+[9/14] preactjs__preact-3454
+    without: file 5t 6537tok 9.7s | with: fn 3t 6276tok 27.5s
+[10/14] preactjs__preact-3739
+    with: file 20t 130728tok 232.5s | without: miss 9t 27543tok 42.7s
+[11/14] preactjs__preact-4316
+    without: miss 19t 49460tok 52.3s | with: fn 6t 12907tok 20.8s
+[12/14] prometheus__prometheus-10720
+    with: file 10t 22329tok 19.9s | without: file 9t 14604tok 28.4s
+[13/14] vuejs__core-11870
+    without: miss 6t 22541tok 36.4s | with: fn 4t 9910tok 25.9s
+[14/14] vuejs__core-11915
+    with: file 13t 40704tok 35.6s | without: miss 17t 57143tok 76.4s
+
+wrote /kaggle/working/codeorbit-agent-runs/20261203T171923Z-agent-gpt-oss-20b-inject-shard2of2
+
+=== gpt-oss:20b  (20261203T171923Z-agent-gpt-oss-20b-inject-shard2of2)
+
+all tasks: 14 tasks with both runs (13 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)       0%      23%   +0% to +46%                3         0   0.250
+function first               0%      23%   +0% to +46%                3         0   0.250
+all functions found          0%      23%   +0% to +46%                3         0   0.250
+file found                  50%      71%   -14% to +57%               5         2   0.453
+file first                  50%      71%   -14% to +57%               5         2   0.453
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    25,042   14,002   -14,602 to +24,602          7/14
+output tokens (median)      286      198   -132 to +1,312              9/14
+tool output tokens (median)    3,316    2,100   -2,021 to +149              8/14
+turns (median)               10        6   -5 to +1                    9/14
+seconds (median)             37       23   -18 to +37                 11/14
+tokens per success            -  173,419
+gave an answer             100%      93%
+tool calls (with): read_file 52, grep 33, finish 13, search 12, setState 12, list_dir 5, open_file 2, apply_patch 1
+
+named issues: 2 tasks with both runs (2 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)       0%      50%   +0% to +100%               1         0   1.000
+function first               0%      50%   +0% to +100%               1         0   1.000
+all functions found          0%      50%   +0% to +100%               1         0   1.000
+file found                  50%     100%   +0% to +100%               1         0   1.000
+file first                  50%     100%   +0% to +100%               1         0   1.000
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    18,312   12,503   -12,631 to +1,013           1/2
+output tokens (median)      136      205   -21 to +160                 1/2
+tool output tokens (median)    3,902    1,770   -4,233 to -33               2/2
+turns (median)                6        4   -2 to -1                    2/2
+seconds (median)             26       19   -10 to -3                   2/2
+tokens per success            -   25,416
+gave an answer             100%     100%
+tool calls (with): read_file 3, finish 2, grep 1, open_file 1
+
+unnamed issues: 12 tasks with both runs (11 with a function target)
+                        without     with   diff 95% CI        with only  w/o only       p
+function found (top 5)       0%      18%   +0% to +45%                2         0   0.500
+function first               0%      18%   +0% to +45%                2         0   0.500
+all functions found          0%      18%   +0% to +45%                2         0   0.500
+file found                  50%      67%   -25% to +58%               4         2   0.688
+file first                  50%      67%   -25% to +58%               4         2   0.688
+
+                        without     with   mean diff 95% CI       with lower
+input tokens (median)    38,502   17,618   -16,015 to +28,166          6/12
+output tokens (median)      327      198   -157 to +1,492              8/12
+tool output tokens (median)    3,316    2,100   -1,881 to +371              6/12
+turns (median)               12        8   -6 to +1                    7/12
+seconds (median)             40       24   -19 to +43                  9/12
+tokens per success            -  247,420
+gave an answer             100%      92%
+tool calls (with): read_file 49, grep 32, search 12, setState 12, finish 11, list_dir 5, open_file 1, apply_patch 1

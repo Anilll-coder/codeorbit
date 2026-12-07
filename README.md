@@ -552,8 +552,32 @@ fixed first
   tools in its prompt, gpt-oss more often answered without a usable tool call
   (752 such turns against 336) and was nudged until the turn cap. Where neither
   session got stuck, the median cost was 25% higher, not 44%. The harness now
-  asks for the answer after three such turns, and a profile with no tools at all
-  (`--profile inject`, the ranked code put in the issue) is the next test.
+  asks for the answer after three such turns.
+
+**The ranked code in the issue, no tools (`--profile inject`).** On 60 dev
+issues this cut gpt-oss's input tokens 19% at the same accuracy, so it was
+tested on the same 200 issues as above, with the 40 that overlapped the dev run
+left out and the analysis fixed first (runs
+[Multilingual](bench/agent_runs/20261203T125938Z-agent-gpt-oss-20b-inject-shard1of2),
+[Python](bench/agent_runs/20261203T152926Z-agent-gpt-oss-20b-inject-shard1of2),
+[JS/TS](bench/agent_runs/20261203T171923Z-agent-gpt-oss-20b-inject-shard1of2)):
+
+| 159 held-out issues | without CodeOrbit | ranked code in the issue |
+|---|---|---|
+| a changed function in the answer | 30% | 35% (22 gained / 15 lost, p = 0.32) |
+| input tokens per issue, mean | | −3.4% (95% CI −6,681 to +4,437 per issue) |
+| input tokens per issue, median | 18,998 | 21,904 |
+| input tokens per success | 110,014 | 92,764 |
+| turns, total | 1,410 | 1,319 |
+
+- **The token saving did not replicate**: the CI spans zero. A few sessions
+  that ran to the turn cap decide the mean in either direction (the 10 worst
+  pairs for CodeOrbit add 850k tokens, the 10 best save 795k).
+- **Accuracy held** by the rule set beforehand (the CI's lower bound, −3
+  points, is above −5), and on issues that name the code it rose 42% → 55%.
+- For gpt-oss, then: the full tools gain the most accuracy at more tokens;
+  the ranked code in the issue costs about the same tokens as none, with a
+  smaller gain.
 
 ### With a strong agent: Claude Code (Sonnet)
 

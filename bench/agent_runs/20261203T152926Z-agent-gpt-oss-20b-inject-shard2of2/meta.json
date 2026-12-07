@@ -1,0 +1,74 @@
+{
+  "dataset": {
+    "name": "swebench-verified",
+    "source": "princeton-nlp/SWE-bench_Verified",
+    "sha256": "7557f9ec2c54ce31c4960b78600c42397b0c1b587afa3854561764eaf87275f4",
+    "selection": {
+      "repos": null,
+      "instances": null,
+      "limit": null,
+      "sample": 72,
+      "seed": 11,
+      "exclude_sample": 100,
+      "exclude_seed": 3,
+      "exclude_split": "lite",
+      "exclude_next": null,
+      "langs": null,
+      "shard": "2/2"
+    }
+  },
+  "codeorbit": {
+    "commit": "c0a2f1f86dad114a9849257871d4f5d89057d54c",
+    "dirty": false
+  },
+  "run": {
+    "utc": "2026-12-03T15:29:26+00:00",
+    "model": "gpt-oss:20b",
+    "conditions": [
+      "without",
+      "with"
+    ],
+    "profile": "inject",
+    "seed": 0,
+    "temperature": 0,
+    "think": "low",
+    "num_predict": 4096,
+    "stall_turns": 3,
+    "num_ctx": 16384,
+    "max_turns": 20,
+    "tool_chars": 12000,
+    "grep_matches": 60,
+    "read_lines": 200,
+    "question_chars": 4000,
+    "embed": true,
+    "codeorbit_tools": [
+      "codeorbit_explore",
+      "codeorbit_search",
+      "codeorbit_node",
+      "codeorbit_outline",
+      "codeorbit_impact"
+    ],
+    "tokenizer": "hf microsoft/Phi-4-mini-instruct (tokenizers 0.23.3)",
+    "tokenizer_exact": true,
+    "tasks_selected": 36,
+    "complete": true,
+    "wall_s": 5977.1
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "packages": {
+      "codeorbit": "0.1.0",
+      "tree-sitter": "0.27.0",
+      "tree-sitter-language-pack": "1.28.1",
+      "tree-sitter-python": "0.25.0",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-typescript": "0.23.2",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3"
+    },
+    "ollama": {
+      "version": "0.40.19"
+    }
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "all": {
+    "tasks": 100,
+    "fn_tasks": 97,
+    "fn_hit": {
+      "without": 0.3711340206185567,
+      "with": 0.41237113402061853,
+      "only_with": 14,
+      "only_without": 10,
+      "p": 0.5412561893463135,
+      "ci_diff": [
+        -0.061855670103092786,
+        0.14432989690721648
+      ]
+    },
+    "fn_hit1": {
+      "without": 0.35051546391752575,
+      "with": 0.41237113402061853,
+      "only_with": 14,
+      "only_without": 8,
+      "p": 0.28627872467041016,
+      "ci_diff": [
+        -0.030927835051546393,
+        0.15463917525773196
+      ]
+    },
+    "fn_all": {
+      "without": 0.30927835051546393,
+      "with": 0.32989690721649484,
+      "only_with": 9,
+      "only_without": 7,
+      "p": 0.803619384765625,
+      "ci_diff": [
+        -0.061855670103092786,
+        0.10309278350515463
+      ]
+    },
+    "file_hit": {
+      "without": 0.72,
+      "with": 0.74,
+      "only_with": 10,
+      "only_without": 8,
+      "p": 0.8145294189453125,
+      "ci_diff": [
+        -0.06,
+        0.1
+      ]
+    },
+    "file_hit1": {
+      "without": 0.71,
+      "with": 0.74,
+      "only_with": 10,
+      "only_without": 7,
+      "p": 0.629058837890625,
+      "ci_diff": [
+        -0.05,
+        0.11
+      ]
+    },
+    "input_tokens": {
+      "without_mean": 30358.03,
+      "with_mean": 32573.57,
+      "without_median": 18592.0,
+      "with_median": 13350.0,
+      "with_lower": 54,
+      "ci_diff": [
+        -4239.57,
+        8968.15
+      ]
+    },
+    "output_tokens": {
+      "without_mean": 263.9,
+      "with_mean": 310.49,
+      "without_median": 195.0,
+      "with_median": 174.5,
+      "with_lower": 60,
+      "ci_diff": [
+        -53.11,
+        193.77
+      ]
+    },
+    "tool_tokens": {
+      "without_mean": 3409.96,
+      "with_mean": 2580.44,
+      "without_median": 2701.5,
+      "with_median": 1699.5,
+      "with_lower": 66,
+      "ci_diff": [
+        -1386.96,
+        -271.21
+      ]
+    },
+    "turns": {
+      "without_mean": 8.84,
+      "with_mean": 8.05,
+      "without_median": 8.0,
+      "with_median": 6.0,
+      "with_lower": 57,
+      "ci_diff": [
+        -1.9,
+        0.35
+      ]
+    },
+    "seconds": {
+      "without_mean": 28.42,
+      "with_mean": 29.846,
+      "without_median": 22.05,
+      "with_median": 21.1,
+      "with_lower": 58,
+      "ci_diff": [
+        -4.055000000000001,
+        7.638
+      ]
+    },
+    "tokens_per_success": {
+      "without": 82698.19444444444,
+      "with": 79605.725
+    },
+    "answered": {
+      "without": 0.96,
+      "with": 0.98
+    },
+    "with_tool_calls": {
+      "finish": 97,
+      "grep": 200,
+      "read_file": 295,
+      "search": 62,
+      "list_dir": 37,
+      "apply_patch": 9,
+      "write_file": 1,
+      "open_file": 3,
+      "setState": 12
+    }
+  },
+  "named": {
+    "tasks": 40,
+    "fn_tasks": 40,
+    "fn_hit": {
+      "without": 0.525,
+      "with": 0.675,
+      "only_with": 9,
+      "only_without": 3,
+      "p": 0.14599609375,
+      "ci_diff": [
+        -0.025,
+        0.325
+      ]
+    },
+    "fn_hit1": {
+      "without": 0.5,
+      "with": 0.675,
+      "only_with": 9,
+      "only_without": 2,
+      "p": 0.0654296875,
+      "ci_diff": [
+        0.025,
+        0.325
+      ]
+    },
+    "fn_all": {
+      "without": 0.475,
+      "with": 0.55,
+      "only_with": 5,
+      "only_without": 2,
+      "p": 0.453125,
+      "ci_diff": [
+        -0.05,
+        0.2
+      ]
+    },
+    "file_hit": {
+      "without": 0.85,
+      "with": 0.85,
+      "only_with": 2,
+      "only_without": 2,
+      "p": 1.0,
+      "ci_diff": [
+        -0.1,
+        0.1
+      ]
+    },
+    "file_hit1": {
+      "without": 0.825,
+      "with": 0.85,
+      "only_with": 2,
+      "only_without": 1,
+      "p": 1.0,
+      "ci_diff": [
+        -0.05,
+        0.125
+      ]
+    },
+    "input_tokens": {
+      "without_mean": 21378.025,
+      "with_mean": 26468.875,
+      "without_median": 15452.0,
+      "with_median": 11692.5,
+      "with_lower": 23,
+      "ci_diff": [
+        -4841.7,
+        16809.125
+      ]
+    },
+    "output_tokens": {
+      "without_mean": 233.2,
+      "with_mean": 255.2,
+      "without_median": 190.0,
+      "with_median": 132.0,
+      "with_lower": 24,
+      "ci_diff": [
+        -70.225,
+        120.775
+      ]
+    },
+    "tool_tokens": {
+      "without_mean": 2737.375,
+      "with_mean": 1997.475,
+      "without_median": 2362.0,
+      "with_median": 1373.5,
+      "with_lower": 29,
+      "ci_diff": [
+        -1561.55,
+        165.35
+      ]
+    },
+    "turns": {
+      "without_mean": 7.6,
+      "with_mean": 7.075,
+      "without_median": 7.0,
+      "with_median": 5.0,
+      "with_lower": 22,
+      "ci_diff": [
+        -2.225,
+        1.325
+      ]
+    },
+    "seconds": {
+      "without_mean": 24.2275,
+      "with_mean": 26.185000000000002,
+      "without_median": 19.9,
+      "with_median": 16.15,
+      "with_lower": 21,
+      "ci_diff": [
+        -5.8525,
+        10.440000000000001
+      ]
+    },
+    "tokens_per_success": {
+      "without": 41164.23809523809,
+      "with": 39591.22222222222
+    },
+    "answered": {
+      "without": 0.975,
+      "with": 1.0
+    },
+    "with_tool_calls": {
+      "grep": 57,
+      "read_file": 105,
+      "finish": 39,
+      "search": 12,
+      "list_dir": 12,
+      "apply_patch": 6,
+      "open_file": 1
+    }
+  },
+  "unnamed": {
+    "tasks": 60,
+    "fn_tasks": 57,
+    "fn_hit": {
+      "without": 0.2631578947368421,
+      "with": 0.22807017543859648,
+      "only_with": 5,
+      "only_without": 7,
+      "p": 0.7744140625,
+      "ci_diff": [
+        -0.15789473684210525,
+        0.08771929824561403
+      ]
+    },
+    "fn_hit1": {
+      "without": 0.24561403508771928,
+      "with": 0.22807017543859648,
+      "only_with": 5,
+      "only_without": 6,
+      "p": 1.0,
+      "ci_diff": [
+        -0.12280701754385964,
+        0.10526315789473684
+      ]
+    },
+    "fn_all": {
+      "without": 0.19298245614035087,
+      "with": 0.17543859649122806,
+      "only_with": 4,
+      "only_without": 5,
+      "p": 1.0,
+      "ci_diff": [
+        -0.12280701754385964,
+        0.08771929824561403
+      ]
+    },
+    "file_hit": {
+      "without": 0.6333333333333333,
+      "with": 0.6666666666666666,
+      "only_with": 8,
+      "only_without": 6,
+      "p": 0.79052734375,
+      "ci_diff": [
+        -0.08333333333333333,
+        0.15
+      ]
+    },
+    "file_hit1": {
+      "without": 0.6333333333333333,
+      "with": 0.6666666666666666,
+      "only_with": 8,
+      "only_without": 6,
+      "p": 0.79052734375,
+      "ci_diff": [
+        -0.08333333333333333,
+        0.15
+      ]
+    },
+    "input_tokens": {
+      "without_mean": 36344.7,
+      "with_mean": 36643.36666666667,
+      "without_median": 19920.5,
+      "with_median": 16137.5,
+      "with_lower": 31,
+      "ci_diff": [
+        -8211.95,
+        8840.25
+      ]
+    },
+    "output_tokens": {
+      "without_mean": 284.3666666666667,
+      "with_mean": 347.35,
+      "without_median": 198.5,
+      "with_median": 195.0,
+      "with_lower": 36,
+      "ci_diff": [
+        -85.1,
+        300.05
+      ]
+    },
+    "tool_tokens": {
+      "without_mean": 3858.35,
+      "with_mean": 2969.0833333333335,
+      "without_median": 3220.0,
+      "with_median": 1899.5,
+      "with_lower": 37,
+      "ci_diff": [
+        -1645.9333333333334,
+        -155.08333333333334
+      ]
+    },
+    "turns": {
+      "without_mean": 9.666666666666666,
+      "with_mean": 8.7,
+      "without_median": 9.0,
+      "with_median": 6.0,
+      "with_lower": 35,
+      "ci_diff": [
+        -2.4166666666666665,
+        0.5166666666666667
+      ]
+    },
+    "seconds": {
+      "without_mean": 31.215,
+      "with_mean": 32.28666666666667,
+      "without_median": 24.200000000000003,
+      "with_median": 23.35,
+      "with_lower": 37,
+      "ci_diff": [
+        -6.165000000000001,
+        10.020000000000001
+      ]
+    },
+    "tokens_per_success": {
+      "without": 140845.73333333334,
+      "with": 162712.76923076922
+    },
+    "answered": {
+      "without": 0.95,
+      "with": 0.9666666666666667
+    },
+    "with_tool_calls": {
+      "finish": 58,
+      "search": 50,
+      "grep": 143,
+      "read_file": 190,
+      "list_dir": 25,
+      "apply_patch": 3,
+      "write_file": 1,
+      "open_file": 2,
+      "setState": 12
+    }
+  }
+}
